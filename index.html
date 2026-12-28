@@ -177,6 +177,14 @@
       #chapterReader { border: none !important; box-shadow: none !important; padding: 0 !important; }
       .print-only-footer { display: block !important; margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid #cbd5e1; font-size: 11px; color: #475569; text-align: center; }
     }
+    /* Code Syntax Highlighting (Java / Pseudocode / JUnit) */
+    .qa-kw { color: #c084fc; font-weight: 600; }
+    .qa-type { color: #38bdf8; font-weight: 500; }
+    .qa-str { color: #6ee7b7; }
+    .qa-num { color: #fbbf24; }
+    .qa-com { color: #94a3b8; font-style: italic; }
+    .qa-fn { color: #67e8f9; font-weight: 600; }
+    .qa-ann { color: #fde047; }
     .print-only-footer { display: none; }
   </style>
 </head>
@@ -4858,6 +4866,77 @@ OrderService  -->  Payment, Inventory</pre>
       });
     }
 
+    /* ==================== CODE SYNTAX HIGHLIGHTING ==================== */
+    function escQa(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    const QA_KEYWORDS = new Set([
+      'public','private','protected','static','final','class','interface','extends','implements',
+      'return','if','else','for','while','do','switch','case','default','break','continue',
+      'try','catch','finally','throw','throws','new','this','super','null','true','false',
+      'import','package','instanceof','assert','and','or','not','in','def','function','var','let','const'
+    ]);
+    const QA_TYPES = new Set([
+      'int','boolean','bool','double','float','long','short','byte','char','void','String',
+      'Object','List','ArrayList','Map','HashMap','Set','HashSet','Exception','Integer',
+      'Assert','Assertions','assertEquals','assertTrue','assertFalse','assertThrows','assertNull','assertNotNull'
+    ]);
+    function highlightQACode(code) {
+      const s = String(code);
+      // Skip ASCII state/transition tables so they stay clean
+      if (/[-+]{4,}/.test(s) && s.includes('|')) return escQa(s);
+      const tokenRe = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|#[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|@[A-Za-z_][A-Za-z0-9_]*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b(?=\s*\()|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+      let out = '';
+      let last = 0;
+      let m;
+      while ((m = tokenRe.exec(s)) !== null) {
+        if (m.index > last) out += escQa(s.slice(last, m.index));
+        const tok = m[0];
+        if (tok.startsWith('//') || tok.startsWith('/*') || tok.startsWith('#')) {
+          out += `<span class="qa-com">${escQa(tok)}</span>`;
+        } else if (tok.startsWith('"') || tok.startsWith("'")) {
+          out += `<span class="qa-str">${escQa(tok)}</span>`;
+        } else if (tok.startsWith('@')) {
+          out += `<span class="qa-ann">${escQa(tok)}</span>`;
+        } else if (/^\d/.test(tok)) {
+          out += `<span class="qa-num">${escQa(tok)}</span>`;
+        } else if (QA_KEYWORDS.has(tok)) {
+          out += `<span class="qa-kw">${escQa(tok)}</span>`;
+        } else if (QA_TYPES.has(tok)) {
+          out += `<span class="qa-type">${escQa(tok)}</span>`;
+        } else {
+          const nextCh = s[tokenRe.lastIndex] || '';
+          if (/\s*\(/.test(s.slice(tokenRe.lastIndex, tokenRe.lastIndex + 3))) {
+            out += `<span class="qa-fn">${escQa(tok)}</span>`;
+          } else {
+            out += escQa(tok);
+          }
+        }
+        last = tokenRe.lastIndex;
+      }
+      if (last < s.length) out += escQa(s.slice(last));
+      return out;
+    }
+    function highlightAllQAPre(root) {
+      (root || document).querySelectorAll('pre').forEach(pre => {
+        if (pre.getAttribute('data-qa-hl') === '1') return;
+        const txt = pre.textContent;
+        // Skip empty blocks
+        if (!txt || !txt.trim()) return;
+        pre.innerHTML = highlightQACode(txt);
+        pre.setAttribute('data-qa-hl', '1');
+      });
+    }
+    let _qaHlScheduled = false;
+    function scheduleQAHl() {
+      if (_qaHlScheduled) return;
+      _qaHlScheduled = true;
+      requestAnimationFrame(() => {
+        _qaHlScheduled = false;
+        highlightAllQAPre(document);
+      });
+    }
+
     /* ==================== INIT ==================== */
     loadState();
     applyTheme();
@@ -4869,6 +4948,11 @@ OrderService  -->  Payment, Inventory</pre>
     renderExams();
     renderFlashcard();
     setView('home');
+    highlightAllQAPre(document);
+    try {
+      const qaObs = new MutationObserver(() => scheduleQAHl());
+      qaObs.observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
   </script>
 </body>
 </html>
