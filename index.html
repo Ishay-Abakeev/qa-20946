@@ -2870,8 +2870,8 @@ OrderService  -->  Payment, Inventory</pre>
       fcFlipped: false,
       fcOrder: FLASHCARDS.map((_, i) => i),
       fcMastered: {},
-      activeSampleVideoId: 'mcdc',
-      mcdcSelected: [0, 2, 4, 5],
+      activeSampleVideoId: 'intro',
+      mcdcSelected: [1, 2, 3, 5],
       mutKilled: 5,
       mutSurvived: 2,
       mutEquiv: 1,
@@ -3036,6 +3036,17 @@ OrderService  -->  Payment, Inventory</pre>
       if (capEl) capEl.textContent = active.caption;
       if (extEl) extEl.href = getSampleExternalUrl(active);
     }
+
+    const MCDC_ROWS = [
+      { id: 0, A: true,  B: true,  C: true,  out: true  },
+      { id: 1, A: true,  B: true,  C: false, out: true  },
+      { id: 2, A: true,  B: false, C: true,  out: true  },
+      { id: 3, A: true,  B: false, C: false, out: false },
+      { id: 4, A: false, B: true,  C: true,  out: true  },
+      { id: 5, A: false, B: true,  C: false, out: false },
+      { id: 6, A: false, B: false, C: true,  out: true  },
+      { id: 7, A: false, B: false, C: false, out: false }
+    ];
 
     function evaluateMcdc(selectedIds) {
       const sel = MCDC_ROWS.filter(r => selectedIds.includes(r.id));
@@ -4534,10 +4545,7 @@ OrderService  -->  Payment, Inventory</pre>
     applyTheme();
     bindEvents();
     initGlobalSearch();
-    renderHomeVideoPlayer();
-    renderSummary();
-    renderExams();
-    renderFlashcard();
+    [renderHomeVideoPlayer, renderSummary, renderExams, renderFlashcard].forEach(fn => { try { fn(); } catch (e) { console.error(e); } });
     setView('home');
     highlightAllQAPre(document);
     try {
