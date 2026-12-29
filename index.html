@@ -9,11 +9,11 @@
   <meta property="og:image" content="https://drive.google.com/thumbnail?id=1Tdq9TaTN4Wn6ssIhwvJovRr6bJ72qQSw&sz=w1200" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta name="description" content="מבוא לבדיקת תוכנה (20946) בחינם ובלי הרשמה: סיכום 7 פרקים, 8 מעבדות, 50 שאלות תרגול, 100 כרטיסיות ושיעורי טעימה לצפייה." />
+  <meta name="description" content="מבוא לבדיקת תוכנה (20946) בחינם ובלי הרשמה: סיכום 7 פרקים, 8 מעבדות, 50 שאלות תרגול, 100 כרטיסיות ו-5 שיעורי טעימה לצפייה." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="he_IL" />
   <meta property="og:title" content="מבוא לבדיקת תוכנה (20946) – סיכום חינמי, 50 תרגילים ו-100 כרטיסיות" />
-  <meta property="og:description" content="מתחילים בחינם: סיכום 7 פרקים, 8 מעבדות, 50 שאלות, 100 כרטיסיות וצפייה חינמית בשיעורי טעימה." />
+  <meta property="og:description" content="מתחילים בחינם: סיכום 7 פרקים, 8 מעבדות, 50 שאלות, 100 כרטיסיות וצפייה חינמית ב-5 שיעורי טעימה." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23065f46'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3E100%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -341,14 +341,14 @@
       <div id="hero" class="surface-card hero-card max-w-5xl mx-auto mb-8">
         <span class="course-tag">בדיקת תוכנה · קורס 20946</span>
         <h1 class="hero-title">מבוא לבדיקת תוכנה</h1>
-        <p class="hero-lead">מתחילים כאן בחינם ובלי הרשמה. לומדים מהסיכום והתרגול, צופים בשיעורי טעימה, ורק אם רוצים הסבר מלא בווידאו עוברים לקורס המוקלט.</p>
+        <p class="hero-lead">מתחילים כאן בחינם ובלי הרשמה. לומדים מהסיכום והתרגול, צופים ב-5 שיעורי טעימה, ורק אם רוצים הסבר מלא בווידאו עוברים לקורס המוקלט.</p>
         <div class="flex flex-wrap justify-center gap-3 mt-7">
           <button type="button" data-go="summary" class="btn btn-primary">להתחיל בסיכום ←</button>
           <button type="button" data-go="exams" class="btn btn-secondary">לתרגול שאלות</button>
         </div>
         <div class="journey" aria-label="אפשרויות הלמידה">
           <div class="journey-step"><strong>סיכום ותרגול חינם כאן</strong><span>כל חומר הלמידה באתר הזה פתוח מיד.</span></div>
-          <div class="journey-step"><strong>צפייה בחינם</strong><span>שיעורי טעימה מפרק 1, כאן ובאתר הראשי.</span></div>
+          <div class="journey-step"><strong>צפייה בחינם</strong><span>5 שיעורי טעימה מפרק 1, כאן ובאתר הראשי.</span></div>
           <div class="journey-step"><strong>קורס מוקלט מלא</strong><span>כל השיעורים והפתרונות בווידאו, בתשלום חד־פעמי.</span></div>
         </div>
       </div>
@@ -402,7 +402,7 @@
       <div id="free-viewing" class="max-w-5xl mx-auto mb-14">
         <div class="section-head">
           <span class="course-tag">צפייה בחינם</span>
-          <h2 class="section-title">שיעורי טעימה מפרק 1</h2>
+          <h2 class="section-title">5 שיעורי טעימה מפרק 1</h2>
           <p class="section-lead">כיסויים, MC/DC ומוטציות — לצפייה מיד, בלי הרשמה.</p>
         </div>
         <div class="surface-card p-5 sm:p-7">
@@ -661,6 +661,22 @@
        והנגן יעבור אוטומטית לנגן YouTube מהיר. אחרת הוא טוען ישירות מ-Google Drive. */
     const CHAPTER1_SAMPLE_VIDEOS = [
       {
+        id: 'intro',
+        tabLabel: 'שיעור 1: מבוא לקורס',
+        title: 'מבוא למבוא לבדיקת תוכנה (20946)',
+        caption: 'פתיחה קצרה על מבנה הקורס, איך ניגשים לחומר ביעילות ומה חשוב להכיר לבחינה.',
+        driveId: '1BtJOILzo6eMrw6xd1mUdtkwkVwvgK5Sv',
+        youtubeId: ''
+      },
+      {
+        id: 'coverage',
+        tabLabel: 'שיעור 2: סוגי כיסויים',
+        title: 'Statement, Branch ו-Basic Condition',
+        caption: 'הסבר מוקלט מתוך פרק 1: הדגמה על קוד Java של כיסוי שורות, ענפים ותנאים אטומיים.',
+        driveId: '1yNvY_OdY2Ls2O608PbE8O_LmFZfRcBYt',
+        youtubeId: ''
+      },
+      {
         id: 'mcdc',
         tabLabel: 'שיעור 3: כיסוי MC/DC',
         title: 'אלגוריתם MC/DC שלב-אחר-שלב',
@@ -677,19 +693,11 @@
         youtubeId: ''
       },
       {
-        id: 'coverage',
-        tabLabel: 'שיעור 2: סוגי כיסויים',
-        title: 'Statement, Branch ו-Basic Condition',
-        caption: 'הסבר מוקלט מתוך פרק 1: הדגמה על קוד Java של כיסוי שורות, ענפים ותנאים אטומיים.',
-        driveId: '1yNvY_OdY2Ls2O608PbE8O_LmFZfRcBYt',
-        youtubeId: ''
-      },
-      {
-        id: 'intro',
-        tabLabel: 'שיעור 1: מבוא לקורס',
-        title: 'מבוא למבוא לבדיקת תוכנה (20946)',
-        caption: 'פתיחה קצרה על מבנה הקורס, איך ניגשים לחומר ביעילות ומה חשוב להכיר לבחינה.',
-        driveId: '1BtJOILzo6eMrw6xd1mUdtkwkVwvgK5Sv',
+        id: 'qa_m1_05',
+        tabLabel: 'שיעור 5: תרגול מוטציות',
+        title: 'תרגול מוטציות',
+        caption: 'תרגול מוקלט מתוך פרק 1: פתרון שאלות מוטציות צעד אחר צעד, כולל חישוב Mutation Score וזיהוי מוטציות שקולות.',
+        driveId: '1NOsReHbdUiBallawXsLq3q_6NmUutxJH',
         youtubeId: ''
       }
     ];
