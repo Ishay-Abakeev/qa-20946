@@ -16,7 +16,6 @@
   <meta property="og:locale" content="he_IL" />
   <meta property="og:title" content="מבוא לבדיקת תוכנה (20946) – סיכום חינמי, 50 תרגילים ו-100 כרטיסיות" />
   <meta property="og:description" content="מתחילים בחינם: סיכום 7 פרקים, 8 מעבדות, 50 שאלות, 100 כרטיסיות וצפייה חינמית ב-5 שיעורי טעימה." />
-  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23065f46'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3E100%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -303,7 +302,7 @@
     html.dark .dark\:border-slate-800,html.dark .dark\:border-slate-700{border-color:#175c43!important}
     .view-section select,.view-section input{min-height:44px}
     [role="dialog"]>div{border-radius:16px}
-    @media (max-width:760px){.journey{grid-template-columns:1fr}.fact-grid{grid-template-columns:repeat(2,1fr)}.header-inner{padding-inline:.75rem}.main-nav{order:3;width:100%}.brand-sub{display:none}}
+    @media (max-width:760px){.prose-chapter table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.journey{grid-template-columns:1fr}.fact-grid{grid-template-columns:repeat(2,1fr)}.header-inner{padding-inline:.75rem}.main-nav{order:3;width:100%}.brand-sub{display:none}}
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.learn-card,.btn,.main-site-link{transition:none}.learn-card:hover,.btn:hover,.main-site-link:hover{transform:none}}
   </style>
 </head>
@@ -749,9 +748,9 @@
           <ul>
             <li><strong>כיסוי שורות מלא (Statement Coverage):</strong> כל שורת קוד בתוכנית רצה לפחות פעם אחת במהלך הבדיקות. זהו הקריטריון הבסיסי ביותר — הוא מבטיח שאין קוד "מת" שלא הורץ, אך עלול לפספס ענפי <code>else</code> ריקים או תנאים מורכבים.</li>
             <li><strong>כיסוי ענפים (Branch / Decision Coverage):</strong> כל החלטה (<code>if</code>, <code>while</code>, <code>for</code>, <code>?:</code>) נבדקת לפחות פעם אחת כ-<code>True</code> ופעם אחת כ-<code>False</code>. חזק יותר מכיסוי שורות כי גם <code>if</code> ללא <code>else</code> חייב להיבדק כשהתנאי שקר.</li>
-            <li><strong>כיסוי תנאים אטומיים בסיסיים (Basic Condition Coverage):</strong> כל תנאי אטומי (למשל <code>x &gt; 0</code>) בתוך ביטוי בוליאני מקבל לפחות פעם אחת <code>True</code> ופעם אחת <code>False</code>. מספיקות <strong>2 בדיקות בלבד</strong> (הכל True והכל False) — אבל שימו לב שזה <em>לא</em> מבטיח Branch Coverage!</li>
+            <li><strong>כיסוי תנאים אטומיים בסיסיים (Basic Condition Coverage):</strong> כל תנאי אטומי (למשל <code>x &gt; 0</code>) בתוך ביטוי בוליאני מקבל לפחות פעם אחת <code>True</code> ופעם אחת <code>False</code>. כשהתנאים בלתי תלויים, מספיקות <strong>2 בדיקות</strong> (הכל True והכל False; בתלות בין תנאים או ב-Short-Circuit ייתכן שצריך יותר) — אבל שימו לב שזה <em>לא</em> מבטיח Branch Coverage!</li>
             <li><strong>כיסוי תנאים מורכב (Compound / Multiple Condition Coverage):</strong> בדיקת כל <span class="ltr">2<sup>n</sup></span> הצירופים האפשריים של <span class="ltr">n</span> תנאים אטומיים. חזק מאוד אך לא מעשי כש-<code>n</code> גדול (למשל <code>n=10</code> דורש 1024 בדיקות).</li>
-            <li><strong>כיסוי MC/DC (Modified Condition / Decision Coverage):</strong> האיזון המושלם (תקן בתעופה ורכב). כל תנאי אטומי חייב להוכיח <strong>השפעה עצמאית</strong> על תוצאת ההחלטה הכוללת: קיים זוג שורות בטבלת האמת שבו <strong>רק</strong> התנאי הזה משתנה, כל שאר התנאים קבועים, ותוצאת ההחלטה מתהפכת. בעזרת שיתוף שורות מגיעים למינימום של <strong><span class="ltr">n + 1</span></strong> בדיקות במקום <span class="ltr">2<sup>n</sup></span>.</li>
+            <li><strong>כיסוי MC/DC (Modified Condition / Decision Coverage):</strong> האיזון המושלם (תקן בתעופה ורכב). כל תנאי אטומי חייב להוכיח <strong>השפעה עצמאית</strong> על תוצאת ההחלטה הכוללת: קיים זוג שורות בטבלת האמת שבו <strong>רק</strong> התנאי הזה משתנה, כל שאר התנאים קבועים, ותוצאת ההחלטה מתהפכת. החסם התחתון הוא <strong><span class="ltr">n + 1</span></strong> בדיקות (במקום <span class="ltr">2<sup>n</sup></span>); בעזרת שיתוף שורות מגיעים אליו בביטויים רבים, אך לא בכולם — לפעמים צריך יותר, עד <span class="ltr">2n</span>.</li>
           </ul>
 
           <h3>2. דוגמה מלאה לאלגוריתם MC/DC (צעד אחר צעד)</h3>
@@ -1155,7 +1154,7 @@ private int applyCap(int base, int fee) {
             <tbody>
               <tr><td><strong>הרצה 1</strong><br/><code>x=5, y=0</code></td><td class="center">5, 9, 13</td><td><code>x=X, y=Y, result=0</code></td><td><code>(X&ge;3) &and; &not;(Y&gt;0 &and; Y&lt;3)</code> &rarr; מחזיר <code>0</code></td></tr>
               <tr><td><strong>הרצה 2</strong> (שלילת 9)<br/><code>x=5, y=1</code></td><td class="center">5, 9, 10, 13</td><td><code>result = -arr[Y+1] = -30</code></td><td><code>(X&ge;3) &and; (Y&gt;0 &and; Y&lt;3)</code> &rarr; תקין ב-<code>y=1</code></td></tr>
-              <tr class="bg-rose-50/80 dark:bg-rose-950/40"><td><strong>חשיפת באג</strong><br/><code>y=2</code></td><td class="center">10</td><td><code>y + 1 = 3</code> (חוקי: 0..2)</td><td><strong>Out-of-Bounds!</strong> התנאי <code>y&lt;3</code> מאפשר <code>y=2</code> וגורם לגישה ל-<code>arr[3]</code>.</td></tr>
+              <tr class="bg-rose-50/80 dark:bg-rose-950/40"><td><strong>חשיפת באג</strong><br/><code>y=2</code></td><td class="center">10</td><td><code>y + 1 = 3</code> (האינדקסים החוקיים: 0..2)</td><td><strong>Out-of-Bounds!</strong> התנאי <code>y&lt;3</code> מאפשר <code>y=2</code> וגורם לגישה ל-<code>arr[3]</code>.</td></tr>
               <tr class="bg-emerald-50/80 dark:bg-emerald-950/40"><td><strong>הרצה 3</strong> (שלילת 5)<br/><code>x=0, y=0</code></td><td class="center">5, 6, 9, 13</td><td><code>result = arr[X] = 10</code></td><td><code>(X&lt;3) &and; &not;(Y&gt;0 &and; Y&lt;3)</code> &rarr; 100% כיסוי ענפים (ובנוסף <code>x=-1</code> חושף גלישה שלילית).</td></tr>
             </tbody>
           </table>
@@ -1272,7 +1271,7 @@ private int applyCap(int base, int fee) {
               <p class="mt-1">סך הזוגות הקיימים: <code class="ltr-pill">2×3 + 2×2 + 3×2 = 6 + 4 + 6 = 16</code>. 3 השורות הקיימות מכסות 9 זוגות, ולכן נותרו <strong>7 זוגות לא מכוסים</strong>:</p>
               <p class="ltr-pill text-xs my-1">(Visa,USD), (MC,ILS), (MC,EUR) | (Visa,POS) מכוסה, (MC,Online) | (ILS,POS), (USD,Online), (EUR,Online)</p>
               <ul class="list-disc pr-5 mt-1 space-y-1">
-                <li><strong>בחירת ערך ראשון:</strong> <code class="ltr-pill">Online</code> מופיע ב-3 זוגות לא מכוסים (<code class="ltr-pill">MC, USD, EUR</code>) — הכי גבוה! לכן נבחר <code class="ltr-pill">Mode = Online</code>.</li>
+                <li><strong>בחירת ערך ראשון:</strong> <code class="ltr-pill">Online</code> מופיע ב-3 זוגות לא מכוסים (<code class="ltr-pill">MC, USD, EUR</code>) — שוויון עם <code class="ltr-pill">MC</code> שגם הוא מופיע ב-3. בשבירת שוויון נבחר <code class="ltr-pill">Mode = Online</code>.</li>
                 <li><strong>פרמטר שני (<code class="ltr-pill">Card</code>):</strong> <code class="ltr-pill">MC</code> מכסה זוג חדש <code class="ltr-pill">(MC, Online)</code> (1 זוג), בעוד <code class="ltr-pill">Visa</code> מכסה 0 זוגות עם <code class="ltr-pill">Online</code>. נבחר <code class="ltr-pill">Card = MC</code>.</li>
                 <li><strong>פרמטר שלישי (<code class="ltr-pill">Curr</code>):</strong> <code class="ltr-pill">EUR</code> מכסה 2 זוגות חדשים (<code class="ltr-pill">(MC,EUR)</code> ו-<code class="ltr-pill">(EUR,Online)</code>); גם <code class="ltr-pill">ILS</code> מכסה 1 ו-<code class="ltr-pill">USD</code> מכסה 1. לכן נבחר <code class="ltr-pill">Curr = EUR</code>.</li>
                 <li><strong>השורה הנבחרת:</strong> <code class="ltr-pill">(MC, EUR, Online)</code> — מכסה <strong>3 זוגות חדשים</strong> בבת אחת (מקסימום אפשרי לשורה של 3 פרמטרים!).</li>
@@ -1413,7 +1412,7 @@ return 0;</pre>
         topic: 'mutation',
         title: 'שאלה 1: ניתוח 4 מוטציות Pitest ב-CouponValidator וחישוב Mutation Score',
         prompt: `
-          <p class="mb-2">נתונה המתודה <code class="ltr-pill">isValidDiscount</code> וסט הבדיקות <code class="ltr-pill">T</code>:</p>
+          <p class="mb-2">נתונה המתודה <code class="ltr-pill">finalPrice</code> וסט הבדיקות <code class="ltr-pill">T</code>:</p>
           <pre class="ltr-code text-xs bg-slate-900 text-slate-100 rounded-xl p-3.5 my-2.5 overflow-x-auto">public static int finalPrice(int price, int pct) {
   if (price &lt;= 0 || pct &lt; 0 || pct &gt; 50) return -1;
   int cut = (price * pct) / 100;
@@ -1444,7 +1443,7 @@ return 0;</pre>
               </ul>
               <p class="mt-1.5"><strong>Mutation Score:</strong> <code class="ltr-pill">2 / (4 - 0) = 50%</code>.</p>
             </div>
-            <div><strong>ב. הרג כל השורדים (2 בדיקות מינימליות — או 1 אם אי אפשר לשלב):</strong>
+            <div><strong>ב. הרג כל השורדים (2 בדיקות, וזה המינימום):</strong>
               <p class="mt-1">שימו לב: האם ניתן להרוג את M1 ו-M2 בבדיקה אחת <code class="ltr-pill">(0, 50)</code>? <strong>לא!</strong> כי ב-<code class="ltr-pill">M1</code> עבור <code class="ltr-pill">(0, 50)</code> התנאי <code class="ltr-pill">price &lt; 0</code> שקרי אך <code class="ltr-pill">pct &gt; 50</code> שקרי, ואילו ב-<code class="ltr-pill">M2</code> התנאי <code class="ltr-pill">price &lt;= 0</code> כבר אמיתי ומחזיר <code class="ltr-pill">-1</code> כמו המקור! לכן נדרשות <strong>2 בדיקות</strong>:</p>
               <ul class="list-disc pr-5 mt-1 space-y-1">
                 <li><code class="ltr-pill">t3: finalPrice(0, 10) == -1</code> (הורגת את M1).</li>
@@ -1472,7 +1471,7 @@ return 0;</pre>
               <ul class="list-disc pr-5 mt-1 space-y-1">
                 <li>כל שלשה הכוללת את <code class="ltr-pill">P4</code> כבר מכסה אוטומטית את כל הזוגות המוכלים בה!</li>
                 <li>מספר השלשות הכוללות את <code class="ltr-pill">P4</code>: בוחרים 2 פרמטרים מתוך <code class="ltr-pill">{P1, P2, P3}</code> — יש <code class="ltr-pill">C(3,2) = 3</code> שלשות פרמטרים: <code class="ltr-pill">(P1,P2,P4), (P1,P3,P4), (P2,P3,P4)</code>. לכל אחת <code class="ltr-pill">2×2×2 = 8</code> צירופי ערכים &rArr; <strong>24 שלשות</strong>.</li>
-                <li>כל זוגות <code class="ltr-pill">(Pi, Pj)</code> וכל זוגות <code class="ltr-pill">(Pi, P4)</code> כבר כלולים ב-24 השלשות הללו! לכן כיסוי 24 השלשות מבטיח אוטומטית גם את כל 24 הזוגות (2-way).</li>
+                <li>כל זוגות <code class="ltr-pill">(Pi, Pj)</code> וכל זוגות <code class="ltr-pill">(Pi, P4)</code> כבר כלולים ב-24 השלשות הללו! לכן כיסוי 24 השלשות מבטיח אוטומטית גם את כל 24 הזוגות (2-way). כלומר ברשימת הדרישות יש 24+24=48 צירופים, אבל בפועל די לעקוב אחרי 24 השלשות.</li>
               </ul>
             </div>
             <div><strong>ב. התאמת AETG:</strong>
@@ -1654,15 +1653,15 @@ return 0;</pre>
               <ul class="list-disc pr-5 mt-1 space-y-1">
                 <li>שורה 1: <code class="ltr-pill">(Win, PG, None)</code> — מכסה 2 זוגות (<code class="ltr-pill">Win-None, PG-None</code>).</li>
                 <li>שורה 2: <code class="ltr-pill">(Win, MySQL, Redis)</code> — מכסה 2 זוגות (<code class="ltr-pill">Win-Redis, MySQL-Redis</code>).</li>
-                <li>שורה 3: <code class="ltr-pill">(Mac, PG, Redis)</code> — מכסה 2 זוגות (<code class="ltr-pill">Mac-Redis, PG-Redis</code>).</li>
-                <li>שורה 4: <code class="ltr-pill">(Mac, MySQL, None)</code> — מכסה 2 זוגות (<code class="ltr-pill">Mac-None, MySQL-None</code>).</li>
+                <li>שורה 3: <code class="ltr-pill">(Mac, PG, Memcached)</code> — מכסה 2 זוגות (<code class="ltr-pill">Mac-Mem, PG-Mem</code>). כך כל ערך של Cache שובץ פעם אחת בשורות הראשונות, כנדרש באלגוריתם.</li>
+                <li>שורה 4: <code class="ltr-pill">(Mac, MySQL, None)</code> — בחירה חמדנית המכסה 2 זוגות חדשים (<code class="ltr-pill">Mac-None, MySQL-None</code>).</li>
               </ul>
-              <p class="mt-1">נותרו 4 זוגות של <code class="ltr-pill">Memcached</code>: <code class="ltr-pill">(Win,Mem), (Mac,Mem), (PG,Mem), (MySQL,Mem)</code>.</p>
+              <p class="mt-1">נותרו 4 זוגות: <code class="ltr-pill">(Win,Mem), (MySQL,Mem), (Mac,Redis), (PG,Redis)</code>.</p>
             </div>
             <div><strong>שלב 3 – גידול אנכי (Vertical Growth):</strong>
               <ul class="list-disc pr-5 mt-1 space-y-1">
-                <li>שורה 5: <code class="ltr-pill">(Win, PG, Memcached)</code> — מכסה <code class="ltr-pill">(Win,Mem)</code> ו-<code class="ltr-pill">(PG,Mem)</code>.</li>
-                <li>שורה 6: <code class="ltr-pill">(Mac, MySQL, Memcached)</code> — מכסה <code class="ltr-pill">(Mac,Mem)</code> ו-<code class="ltr-pill">(MySQL,Mem)</code>.</li>
+                <li>שורה 5: <code class="ltr-pill">(Win, MySQL, Memcached)</code> — מכסה <code class="ltr-pill">(Win,Mem)</code> ו-<code class="ltr-pill">(MySQL,Mem)</code>.</li>
+                <li>שורה 6: <code class="ltr-pill">(Mac, PG, Redis)</code> — מכסה <code class="ltr-pill">(Mac,Redis)</code> ו-<code class="ltr-pill">(PG,Redis)</code>.</li>
               </ul>
               <p class="mt-1.5"><strong>סיכום:</strong> התקבלו <strong>6 שורות</strong>. זהו החסם התחתון האופטימלי (<code class="ltr-pill">max_1 × max_2 = 3 × 2 = 6</code>), ולכן לא ניתן להקטין עוד.</p>
             </div>
@@ -1695,7 +1694,7 @@ return 0;</pre>
                 <li>מכיוון ששני הענפים היחידים מהשורש נפסלים במיזוג, <strong>אין DS</strong> למכונה.</li>
               </ul>
             </div>
-            <div><strong>ב. W-set מינימלי:</strong> <code class="ltr-pill">W = {0, 1}</code>.
+            <div><strong>ב. W-set מינימלי:</strong> <code class="ltr-pill">W = {0, 1}</code>. מינימלי כי קלט יחיד לא מספיק: <code class="ltr-pill">0</code> לא מפריד בין A ל-B, ו-<code class="ltr-pill">1</code> לא מפריד בין A ל-C.
               <ul class="list-disc pr-5 mt-1 space-y-1">
                 <li><code class="ltr-pill">A</code> מול <code class="ltr-pill">B</code>: מופרדים ע״י <code class="ltr-pill">1</code> (פלט 0 מול 1).</li>
                 <li><code class="ltr-pill">A</code> מול <code class="ltr-pill">C</code>: מופרדים ע״י <code class="ltr-pill">0</code> (פלט 0 מול 1).</li>
@@ -1733,7 +1732,7 @@ return 0;</pre>
               <ul class="list-disc pr-5 mt-1 space-y-1">
                 <li><strong>Boundary (0 איטרציות):</strong> <code class="ltr-pill">arr = []</code> (מערך ריק — מדלג על גוף הלולאה).</li>
                 <li><strong>Interior (כניסה ללולאה + כל המסלולים הפנימיים):</strong> יש 2 מסלולים בגוף הלולאה (<code class="ltr-pill">v &gt; 0</code> ו-<code class="ltr-pill">v &le; 0</code>).
-                  <br/>ניתן לכסותם ב-2 מערכים באורך 1 (<code class="ltr-pill">[5]</code> ו-<code class="ltr-pill">[-2]</code>) או במערך אחד באורך 2 <code class="ltr-pill">[5, -2]</code> (בהתאם להגדרה אם נדרש איטרציה בודדת לכל נתיב פנימי — ליתר ביטחון בבחינה מומלץ לתת <code class="ltr-pill">[]</code>, <code class="ltr-pill">[5]</code>, <code class="ltr-pill">[-2]</code> ו-<code class="ltr-pill">[5, -2]</code> שמכסה גם Loop Boundary 0/1/2+ וגם כל נתיבי ה-Interior).
+                  <br/>לפי ההגדרה בפרק הסיכום, מערך אחד <code class="ltr-pill">[5, -2]</code> מכסה את שני המסלולים הפנימיים בשתי איטרציות. לכן הסט המינימלי הוא 2 קלטים: <code class="ltr-pill">[]</code> ו-<code class="ltr-pill">[5, -2]</code>. אם במבחן נדרש בנוסף גם Loop Boundary (0/1/2+ איטרציות), מוסיפים קלט באורך 1, למשל <code class="ltr-pill">[5]</code>.
                 </li>
               </ul>
             </div>
@@ -1778,7 +1777,7 @@ return 0;</pre>
         id: 'set4-1',
         session: 'set4',
         topic: 'mutation',
-        title: 'שאלה 1: מחלקת SensorLog – מוטציית גבול שורדת והוכחת הכללת מוטציות',
+        title: 'שאלה 1: מחלקת SensorLog – מוטציית גבול שורדת ומתי היא שקולה ב-void',
         prompt: `
           <p class="mb-2">נתונה מחלקה <code class="ltr-pill">SensorLog</code> השומרת טמפרטורה מקסימלית:</p>
           <pre class="ltr-code text-xs bg-slate-900 text-slate-100 rounded-xl p-3.5 my-2.5 overflow-x-auto">public class SensorLog {
@@ -1886,7 +1885,7 @@ return 0;</pre>
           <div class="space-y-2.5">
             <pre class="ltr-code text-xs bg-slate-900 text-slate-100 rounded-xl p-3 overflow-x-auto">boolean checkAll(boolean c1, boolean c2, boolean c3, boolean c4,
                  boolean c5, boolean c6, boolean c7) {
-  if (c1 &amp;&amp; c2 &amp;&amp; c3 &amp;&amp; c4 &amp;&amp; c5 &amp;&amp; c6 &amp;&amp; c7) {
+  if (c1 &amp; c2 &amp; c3 &amp; c4 &amp; c5 &amp; c6 &amp; c7) {
     return true;
   }
   return false;
@@ -1965,9 +1964,9 @@ return 0;</pre>
         id: 'set5-2',
         session: 'set5',
         topic: 'combinatorial',
-        title: 'שאלה 2: אתחול IPO עם מערך אורתוגונלי L4(2^2) והרחבה לפרמטר שלישי',
+        title: 'שאלה 2: אתחול IPO לכל צירופי A,B והרחבה לפרמטר שלישי',
         prompt: `
-          <p class="mb-2">מערכת הגדרות כוללת 3 פרמטרים בינאריים <code class="ltr-pill">A, B, C ∈ {0, 1}</code>. מתחילים את IPO עם טבלת אתחול של <code class="ltr-pill">A, B</code> (4 שורות, כמו מערך אורתוגונלי <code class="ltr-pill">L4(2^2)</code>).</p>
+          <p class="mb-2">מערכת הגדרות כוללת 3 פרמטרים בינאריים <code class="ltr-pill">A, B, C ∈ {0, 1}</code>. מתחילים את IPO עם טבלת אתחול של <code class="ltr-pill">A, B</code> (4 שורות — כל הצירופים).</p>
           <p class="text-sm">הראו את שיוך הערכים ל-<code class="ltr-pill">C</code> בשלב ה-Horizontal Growth, הסבירו מדוע נוצר מערך אורתוגונלי <code class="ltr-pill">L4(2^3)</code>, ובדקו מה קורה אם מוסיפים פרמטר רביעי <code class="ltr-pill">D ∈ {0, 1}</code>.</p>
         `,
         solution: `
@@ -1976,7 +1975,7 @@ return 0;</pre>
               <br/>משבצים <code class="ltr-pill">C = A XOR B</code>: <code class="ltr-pill">(0,0,0), (0,1,1), (1,0,1), (1,1,0)</code>. כל זוג בין <code class="ltr-pill">(A,B), (A,C), (B,C)</code> מופיע בדיוק פעם אחת &rArr; זהו המערך האורתוגונלי <code class="ltr-pill">L4(2^3)</code> ב-<strong>4 שורות</strong> בלבד!
             </div>
             <div><strong>הוספת <code class="ltr-pill">D ∈ {0, 1}</code>:</strong>
-              <p class="mt-1">עבור 4 פרמטרים בינאריים לא קיים מערך אורתוגונלי ב-4 שורות (כי <code class="ltr-pill">L4</code> תומך לכל היותר ב-3 עמודות בינאריות). לכן ב-Horizontal Growth יישארו זוגות לא מכוסים ו-IPO יבצע Vertical Growth (יגיע ל-<strong>5 שורות</strong> לכיסוי Pairwise מלא).</p>
+              <p class="mt-1">עבור 4 פרמטרים בינאריים לא קיים מערך אורתוגונלי ב-4 שורות (כי <code class="ltr-pill">L4</code> תומך לכל היותר ב-3 עמודות בינאריות). לכן ב-Horizontal Growth יישארו זוגות לא מכוסים ו-IPO יבצע Vertical Growth. עם שבירת שוויון טובה אפשר להגיע ל-<strong>5 שורות</strong> לכיסוי Pairwise מלא (וזה המינימום); שבירת שוויון אחרת עלולה לתת 6.</p>
             </div>
           </div>
         `
@@ -1998,7 +1997,7 @@ return 0;</pre>
 8:   return sum;
 9: }</pre>
           <div class="space-y-2 mt-3 text-sm">
-            <div class="bg-white dark:bg-slate-800/60 rounded-xl p-3 border border-slate-200/80 dark:border-slate-700/80"><strong>א.</strong> חשבו את המורכבות הציקלומטית <code class="ltr-pill">V(G)</code> ב-2 שיטות שונות (<code class="ltr-pill">P+1</code> ו-<code class="ltr-pill">E-N+2</code>).</div>
+            <div class="bg-white dark:bg-slate-800/60 rounded-xl p-3 border border-slate-200/80 dark:border-slate-700/80"><strong>א.</strong> חשבו את המורכבות הציקלומטית <code class="ltr-pill">V(G)</code> ב-2 שיטות שונות (צמתי החלטה+1 ו-<code class="ltr-pill">E-N+2</code>).</div>
             <div class="bg-white dark:bg-slate-800/60 rounded-xl p-3 border border-slate-200/80 dark:border-slate-700/80"><strong>ב.</strong> רשמו את כל זוגות ה-<code class="ltr-pill">(def, c-use)</code> של המשתנה <code class="ltr-pill">sum</code> (לפי All-c-uses).</div>
           </div>
         `,
@@ -2011,7 +2010,7 @@ return 0;</pre>
               </ul>
             </div>
             <div><strong>ב. זוגות <code class="ltr-pill">(def, c-use)</code> של <code class="ltr-pill">sum</code>:</strong>
-              <p class="mt-1">Defs של <code class="ltr-pill">sum</code>: שורה 2 (<code class="ltr-pill">d2</code>), שורה 4 (<code class="ltr-pill">d4</code>), שורה 5 (<code class="ltr-pill">d5</code>). c-uses של <code class="ltr-pill">sum</code>: שורה 4, שורה 5, שורה 8. כל 9 הזוגות ישימים (חלקם דורשים 2+ איטרציות כדי לחזור מ-<code class="ltr-pill">d4/d5</code> ל-4/5): <code class="ltr-pill">(2,4), (2,5), (2,8), (4,4), (4,5), (4,8), (5,4), (5,5), (5,8)</code> — סה״כ <strong>9 זוגות</strong> (מלבד <code class="ltr-pill">(2,4)</code> ו-<code class="ltr-pill">(4,4)</code>? רגע: ב-<code class="ltr-pill">i=1</code> תמיד אי-זוגי, לכן <code class="ltr-pill">d2</code> מגיע ישירות ל-5 ול-8 אך <strong>לא</strong> ל-4! ו-<code class="ltr-pill">d4</code> תמיד עוקב באי-זוגי, כך שהוא מגיע ל-5 ול-8 אך <strong>לא</strong> ל-4! ו-<code class="ltr-pill">d5</code> מגיע ל-4 ול-8 אך <strong>לא</strong> ל-5! לכן זוגות <em>ישימים</em> בפועל: <strong>6 זוגות</strong>: <code class="ltr-pill">(2,5), (2,8), (4,5), (4,8), (5,4), (5,8)</code>). הערה מעולה למבחן: תמיד בדקו ישימות!</p>
+              <p class="mt-1">Defs של <code class="ltr-pill">sum</code>: שורה 2 (<code class="ltr-pill">d2</code>), שורה 4 (<code class="ltr-pill">d4</code>), שורה 5 (<code class="ltr-pill">d5</code>). c-uses של <code class="ltr-pill">sum</code>: שורה 4, שורה 5, שורה 8. לא כל 9 הצירופים ישימים, כי <code class="ltr-pill">i</code> מתחיל ב-1 (אי-זוגי) וגדל ב-1 בכל איטרציה, ולכן הענפים מתחלפים: מ-<code class="ltr-pill">d2</code> מגיעים ל-5 או ל-8 אך לא ל-4; מ-<code class="ltr-pill">d4</code> (אחרי i זוגי) מגיעים ל-5 או ל-8 אך לא ל-4; ומ-<code class="ltr-pill">d5</code> מגיעים ל-4 או ל-8 אך לא ל-5. לכן הזוגות הישימים הם <strong>6</strong>: <code class="ltr-pill">(2,5), (2,8), (4,5), (4,8), (5,4), (5,8)</code>. למבחן: תמיד בדקו ישימות, לא רק צירופים על הנייר.</p>
             </div>
           </div>
         `
@@ -2131,7 +2130,7 @@ return 0;</pre>
         `,
         solution: `
           <div class="space-y-2.5">
-            <p>נבחר שורת עוגן <code class="ltr-pill">t1</code> שבה כל זוג בסוגריים תלוי בערך אחד בדיוק (למשל <code class="ltr-pill">A=T, B=F, C=T, D=F</code>? שימו לב: אם נשנה <code class="ltr-pill">B</code>, התוצאה לא תשתנה כי <code class="ltr-pill">A=T</code>! לכן נבנה זוגות סביב שורות <code class="ltr-pill">F</code> ו-<code class="ltr-pill">T</code>):</p>
+            <p>הסט הבא בן 5 שורות משיג MC/DC. שימו לב שזוג ההשפעה של כל תנאי נבנה סביב שורה שבה הסוגריים שלו תלויים בו (למשל עבור B משווים שורות שבהן A=F):</p>
             <ul class="list-disc pr-5 space-y-1">
               <li><strong>t1:</strong> <code class="ltr-pill">(T, F, T, F)</code> &rarr; <strong>T</strong></li>
               <li><strong>t2:</strong> <code class="ltr-pill">(F, F, T, F)</code> &rarr; <strong>F</strong></li>
@@ -2178,7 +2177,7 @@ return 0;</pre>
         id: 'set6-4',
         session: 'set6',
         topic: 'symbolic',
-        title: 'שאלה 4: הרצת Concolic ב-4 איטרציות על רשימה מקושרת עם תנאי מונה',
+        title: 'שאלה 4: הרצת Concolic עד -99 על רשימה מקושרת עם תנאי מונה',
         prompt: `
           <p class="mb-2">נתונה פונקציה הבודקת תבנית על 2 צמתים ראשונים ברשימה מקושרת:</p>
           <pre class="ltr-code text-xs bg-slate-900 text-slate-100 rounded-xl p-3.5 my-2.5 overflow-x-auto">int scan(Node* p) {
@@ -2188,7 +2187,7 @@ return 0;</pre>
   if (p-&gt;next-&gt;val == p-&gt;val - 5) return -99; // TARGET
   return 3;
 }</pre>
-          <p class="text-sm mt-2">הציגו את 4 האיטרציות הראשונות של Concolic Execution החל מ-<code class="ltr-pill">p = NULL</code> עד להשגת הערך <code class="ltr-pill">-99</code>.</p>
+          <p class="text-sm mt-2">הציגו את איטרציות ה-Concolic Execution החל מ-<code class="ltr-pill">p = NULL</code> ועד להשגת הערך <code class="ltr-pill">-99</code> (האיטרציה החמישית מגיעה ליעד).</p>
         `,
         solution: `
           <div class="space-y-2">
@@ -2314,7 +2313,7 @@ return 0;</pre>
               <ul class="list-disc pr-5 mt-1 space-y-1">
                 <li><code>UIO(S1) = b / 0</code> — רק <code>S1</code> מחזיר פלט <code>0</code> על קלט <code>b</code>.</li>
                 <li><code>UIO(S2) = a / 1</code> — רק <code>S2</code> מחזיר פלט <code>1</code> על קלט <code>a</code>.</li>
-                <li><code>UIO(S0) = a / 0, b / 0</code>? רגע — נבדוק: מ-<code>S0</code> על <code>a</code> מגיעים ל-<code>S1</code> (פלט <code>0</code>), ועל <code>b</code> מקבלים <code>0</code>. גם מ-<code>S1</code> מקבלים <code>a/0, b/0</code>! לכן ננסה <code>b / 1</code>: מ-<code>S0</code> מקבלים <code>b/1 → S2</code> ואז <code>a/1</code>; מ-<code>S2</code> מקבלים <code>b/1 → S2</code> ואז <code>a/1</code>. לכן ל-<code>S0</code> נבדוק <code>a / 0</code>? גם <code>S1</code> נותן <code>a/0</code>. אם כך <strong>ל-<code>S0</code> אין UIO</strong> כי כל קלט ממזג אותו עם מצב אחר שנתן אותו פלט! (מלכודת בחינה קלאסית: תמיד לבדוק אם יש התמזגות לפני שקובעים UIO).</li>
+                <li><strong>ל-<code>S0</code> אין UIO</strong> (זו המלכודת בשאלה): על קלט <code>a</code> הוא מתמזג עם <code>S1</code> באותו פלט 0 לאותו מצב <code>S1</code>, ועל קלט <code>b</code> הוא מתמזג עם <code>S2</code> באותו פלט 1 לאותו מצב <code>S2</code>. כל רצף מתחיל באחד משני הקלטים האלה, ולכן שום רצף לא יבדיל את <code>S0</code> מכל השאר.</li>
               </ul>
             </div>
           </div>
@@ -2339,7 +2338,7 @@ return 0;</pre>
               <ul class="list-disc pr-5 mt-1 space-y-1">
                 <li>הקלט <code>a</code> מפריד בין <code>S2</code> (פלט 1) לבין <code>S0, S1</code> (פלט 0) ← מכסה את <code>(S0, S2)</code> ו-<code>(S1, S2)</code>.</li>
                 <li>הקלט <code>b</code> מפריד בין <code>S1</code> (פלט 0) לבין <code>S0, S2</code> (פלט 1) ← מכסה את <code>(S0, S1)</code> ו-<code>(S1, S2)</code>.</li>
-                <li>לכן <code>W = { a, b }</code> היא קבוצה מאפיינת (W-set) מינימלית המפרידה בין כל זוג מצבים!</li>
+                <li>לכן <code>W = { a, b }</code> היא קבוצה מאפיינת (W-set) המפרידה בין כל זוג מצבים. היא מינימלית כי קלט יחיד לא מספיק: <code>a</code> לא מפריד בין S0 ל-S1, ו-<code>b</code> לא מפריד בין S0 ל-S2.</li>
               </ul>
             </div>
             <div>
@@ -2393,7 +2392,7 @@ OrderService  -->  Payment, Inventory</pre>
         title: 'תרגול בחינה: Regression, Smoke ובדיקות מערכת לא-פונקציונליות',
         prompt: `
           <div class="space-y-2">
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70"><strong>סעיף א׳:</strong> צוות פיתוח העלה גרסה חדשה לייצור ב-CI/CD. הסבירו מה ההבדל בתפקיד ובעיתוי בין <strong>Smoke Testing</strong>, <strong>Sanity Testing</strong> ו-<strong>Regression Testing</strong>.</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70"><strong>סעיף א׳:</strong> צוות פיתוח העלה גרסה חדשה לסביבת הבדיקות ב-CI/CD, לפני שחרור לייצור. הסבירו מה ההבדל בתפקיד ובעיתוי בין <strong>Smoke Testing</strong>, <strong>Sanity Testing</strong> ו-<strong>Regression Testing</strong>.</div>
             <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70"><strong>סעיף ב׳:</strong> הבדילו בין <strong>Load Testing</strong>, <strong>Stress Testing</strong> ו-<strong>Soak (Endurance) Testing</strong> — ותנו דוגמה לבאג שמתגלה רק ב-Soak.</div>
           </div>
         `,
@@ -2483,13 +2482,13 @@ OrderService  -->  Payment, Inventory</pre>
               <br/>• ללא אילוצים: <code class="ltr-pill">2×2 + 2×2 + 2×2 = 12</code> זוגות.
               <br/>• מסירים את הזוג האסור <code class="ltr-pill">(Android, Safari)</code> &rArr; נותרים <strong>11 זוגות חוקיים</strong>.
             </div>
-            <div><strong>כיסוי אופטימלי (4 שורות):</strong>
+            <div><strong>כיסוי אופטימלי (5 שורות):</strong>
               <pre class="ltr-code text-xs bg-slate-900 text-slate-100 rounded-lg p-2.5 mt-1">1: (iOS,     Safari, HD)
 2: (iOS,     Safari, 4K)
 3: (iOS,     Chrome, HD)
 4: (Android, Chrome, 4K)
 5: (Android, Chrome, HD)</pre>
-              שימו לב! נבדוק אם אפשר ב-<strong>4 שורות</strong>:
+              למה אי אפשר ב-<strong>4 שורות</strong>?
               <br/>• חייבים <code class="ltr-pill">(Safari, HD)</code> ו-<code class="ltr-pill">(Safari, 4K)</code> — ושניהם חייבים להיות עם <code class="ltr-pill">iOS</code> (2 שורות).
               <br/>• חייבים <code class="ltr-pill">(Android, HD)</code> ו-<code class="ltr-pill">(Android, 4K)</code> — ושניהם חייבים להיות עם <code class="ltr-pill">Chrome</code> (2 שורות).
               <br/>• האם חסר עוד זוג? כן! <strong><code class="ltr-pill">(iOS, Chrome)</code></strong> עדיין לא כוסה באף אחת מ-4 השורות!
@@ -2539,8 +2538,8 @@ OrderService  -->  Payment, Inventory</pre>
                 <li><strong>HS (רצף התבייתות):</strong> קובעת באופן ייחודי את <strong>המצב הסופי</strong> שבו המכונה נמצאת <em>אחרי</em> הרצת הרצף. <strong>לכל</strong> מכונת Mealy מינימלית קיימת HS!</li>
               </ul>
             </div>
-            <div><strong>דוגמה (מכונת 3 מצבים שאין לה DS אך <code class="ltr-pill">HS = 0</code>):</strong>
-              <p class="mt-1">במכונה <code class="ltr-pill">A --0/0--&gt; B, B --0/0--&gt; B, C --0/1--&gt; A</code> (ועל קלט 1 יש מיזוג דומה ל-C): קלט <code class="ltr-pill">0</code> אינו DS (כי A ו-B נותנים פלט 0), אבל הוא <strong>כן HS באורך 1!</strong> כי אם ראינו פלט 0 אנחנו <em>בוודאות</em> במצב <code class="ltr-pill">B</code> בסיום, ואם ראינו פלט 1 אנחנו <em>בוודאות</em> במצב <code class="ltr-pill">A</code> בסיום!</p>
+            <div><strong>דוגמה (מכונת 3 מצבים שאין לה DS אך <code class="ltr-pill">HS = a</code>):</strong>
+              <p class="mt-1">המכונה: <code class="ltr-pill">S0: a→S1/0, b→S2/1</code> · <code class="ltr-pill">S1: a→S1/0, b→S0/0</code> · <code class="ltr-pill">S2: a→S0/1, b→S2/1</code>. אין DS: קלט <code class="ltr-pill">a</code> ממזג את S0 ו-S1 (אותו פלט 0, אותו מצב יעד S1), וקלט <code class="ltr-pill">b</code> ממזג את S0 ו-S2 (אותו פלט 1, אותו מצב יעד S2), ולכן כל רצף נכשל. אבל <code class="ltr-pill">a</code> הוא HS באורך 1: אם הפלט 0, המצב הסופי הוא בוודאות S1; אם הפלט 1, המצב הסופי הוא בוודאות S0.</p>
             </div>
           </div>
         `
@@ -2572,7 +2571,7 @@ OrderService  -->  Payment, Inventory</pre>
         id: 'set7-7',
         session: 'set7',
         topic: 'coverage',
-        title: 'אתגר 7: חישוב יחסי הכללה בשרשרת קריטריונים (Statement → Branch → MC/DC → Path)',
+        title: 'אתגר 7: יחסי הכללה בין Statement, Branch, Basic Condition, MC/DC ו-Compound',
         prompt: `
           <p class="text-sm">סדרו את 5 הקריטריונים הבאים לפי יחס ההכללה (מהחזק ביותר לחלש ביותר), וציינו אילו זוגות הם <strong>בלתי ניתנים להשוואה</strong> (אף אחד לא מכיל את השני): <code class="ltr-pill">Statement</code>, <code class="ltr-pill">Branch</code>, <code class="ltr-pill">Basic Condition</code>, <code class="ltr-pill">MC/DC</code>, <code class="ltr-pill">Compound Condition</code>.</p>
         `,
@@ -2703,7 +2702,7 @@ OrderService  -->  Payment, Inventory</pre>
         id: 'bonus-extra-7',
         session: 'bonus',
         topic: 'integration',
-        title: 'תרגול בחינה: Black-Box מול White-Box מול Gray-Box ומתי משלבים ביניהם',
+        title: 'תרגול בחינה: Black-Box מול White-Box: סיווג טכניקות לפי סוג התקלה',
         prompt: `
           <p class="text-sm">ציינו עבור כל אחת מ-4 הטכניקות הבאות האם היא <strong>Black-Box</strong> או <strong>White-Box</strong>, ומהו סוג התקלה העיקרי שהיא מצטיינת בחשיפתו: (1) Pairwise / IPO, (2) MC/DC, (3) Mutation Testing, (4) FSM / UIO.</p>
         `,
@@ -2735,11 +2734,11 @@ OrderService  -->  Payment, Inventory</pre>
       // כיסויים ו-MC/DC (8)
       { topic: 'כיסויים', q: 'מהו Statement Coverage?', a: 'קריטריון הדורש שכל שורת קוד (הוראה) בתוכנית תרוץ לפחות פעם אחת במהלך הבדיקות.' },
       { topic: 'כיסויים', q: 'מהו Branch (Decision) Coverage?', a: 'כל נקודת החלטה (if, while, for) נבדקת לפחות פעם אחת כ-True ופעם אחת כ-False.' },
-      { topic: 'כיסויים', q: 'מהו Basic Condition Coverage?', a: 'כל תנאי אטומי בודד בתוך ביטוי בוליאני מקבל לפחות פעם אחת True ופעם אחת False (דורש לפחות 2 בדיקות בלבד).' },
+      { topic: 'כיסויים', q: 'מהו Basic Condition Coverage?', a: 'כל תנאי אטומי בודד בתוך ביטוי בוליאני מקבל לפחות פעם אחת True ופעם אחת False (כשהתנאים בלתי תלויים, 2 בדיקות מספיקות).' },
       { topic: 'כיסויים', q: 'כמה בדיקות דורש Compound Condition Coverage עבור n תנאים אטומיים?', a: '2 בחזקת n בדיקות (כל הצירופים האפשריים בטבלת האמת). למשל ל-7 תנאים: 128 בדיקות.' },
       { topic: 'כיסויים', q: 'מהי הדרישה המרכזית של MC/DC?', a: 'כל תנאי אטומי חייב להוכיח השפעה עצמאית על תוצאת ההחלטה: קיים זוג שורות שבו רק התנאי הזה משתנה ותוצאת ההחלטה מתהפכת.' },
-      { topic: 'כיסויים', q: 'מהו המינימום התיאורטי של בדיקות ב-MC/DC ל-n תנאים?', a: 'n + 1 בדיקות, באמצעות שיתוף שורות בין זוגות עצמאות.' },
-      { topic: 'כיסויים', q: 'מהו סט ה-MC/DC המינימלי עבור A && B && C && D?', a: '5 שורות: (T,T,T,T) משותפת, ומולה 4 שורות שבהן בדיוק תנאי אחד הוא F — שורות {8, 12, 14, 15, 16}.' },
+      { topic: 'כיסויים', q: 'מהו המינימום התיאורטי של בדיקות ב-MC/DC ל-n תנאים?', a: 'n + 1 הוא החסם התחתון. בביטויים רבים מגיעים אליו בשיתוף שורות בין זוגות עצמאות, אך לא בכולם — לפעמים צריך יותר, עד 2n.' },
+      { topic: 'כיסויים', q: 'מהו סט ה-MC/DC המינימלי עבור A && B && C && D?', a: '5 שורות: (T,T,T,T) משותפת, ומולה 4 שורות שבהן בדיוק תנאי אחד הוא F — שורות {8, 12, 14, 15, 16} במספור שבו (T,T,T,T) היא שורה 16.' },
       { topic: 'כיסויים', q: 'מהו סט ה-MC/DC המינימלי עבור A || B || C?', a: '4 שורות: (F,F,F→F) משותפת, ומולה (T,F,F→T), (F,T,F→T), (F,F,T→T).' },
 
       // הכללה וגבולות (7)
@@ -2767,7 +2766,7 @@ OrderService  -->  Payment, Inventory</pre>
       { topic: 'CFG ו-Data-Flow', q: 'מה ההבדל בין c-use ל-p-use?', a: 'c-use הוא שימוש חישובי (x + 1, return x, ארגומנט לפונקציה); p-use הוא שימוש בתנאי לוגי (if, while, for).' },
       { topic: 'CFG ו-Data-Flow', q: 'מהו מסלול DU-Path (def-clear path)?', a: 'מסלול ב-CFG המתחיל ב-def(x) ומסתיים ב-use(x), ללא אף הגדרה מחדש (re-def) של x בצמתים הפנימיים.' },
       { topic: 'CFG ו-Data-Flow', q: 'מה ההבדל בין All-Defs ל-All-Uses?', a: 'All-Defs דורש להגיע מכל def לפחות ל-use אחד כלשהו; All-Uses דורש להגיע מכל def אל כל use ישים שלו.' },
-      { topic: 'CFG ו-Data-Flow', q: 'מהו מדרג ההכללה המרכזי ב-Data-Flow?', a: 'All-DU-Paths ⊇ All-Uses ⊇ All-c-Uses/Some-p-Uses ⊇ All-Defs (וכן All-p-Uses ⊇ Branch).' },
+      { topic: 'CFG ו-Data-Flow', q: 'מהו מדרג ההכללה המרכזי ב-Data-Flow?', a: 'All-DU-Paths ⊇ All-Uses ⊇ All-c-Uses/Some-p-Uses ⊇ All-Defs (וכן All-p-Uses ⊇ Branch, בתנאי שבכל תנאי החלטה מופיע משתנה).' },
       { topic: 'CFG ו-Data-Flow', q: 'האם All-c-Uses/Some-p-Uses מכיל את All-p-Uses/Some-c-Uses?', a: 'לא! אין ביניהם יחס הכללה — אם למשתנה יש גם c-use וגם p-use, כיסוי ה-c-use פוטר מכיסוי שני ענפי ה-p-use.' },
 
       // FSM (6)
@@ -3023,7 +3022,7 @@ OrderService  -->  Payment, Inventory</pre>
       const active = CHAPTER1_SAMPLE_VIDEOS.find(v => v.id === state.activeSampleVideoId) || CHAPTER1_SAMPLE_VIDEOS[0];
       tabsEl.innerHTML = CHAPTER1_SAMPLE_VIDEOS.map(v => {
         const isOn = v.id === active.id;
-        return `<button type="button" data-vid="${v.id}" class="home-vid-tab px-4 py-2 rounded-full text-sm font-bold transition border ${
+        return `<button type="button" data-vid="${v.id}" aria-pressed="${isOn}" class="home-vid-tab px-4 py-2 rounded-full text-sm font-bold transition border ${
           isOn
             ? 'bg-emerald-700 text-white border-emerald-700'
             : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-500'
@@ -3435,7 +3434,7 @@ OrderService  -->  Payment, Inventory</pre>
     const DF_CRITERIA_INFO = {
       all_defs: {
         title: 'All-Defs (כל הגדרה → לפחות שימוש אחד)',
-        minTests: 2,
+        minTests: 1,
         paths: ['d2(total) → u4 או u6/u9', 'd4(total) → u6 או u9'],
         inputs: 'למשל: (weight=10, express=true) מכסה d2→u4 וגם d4→u9 בבדיקה 1!',
         note: 'מספיק שכל הגדרה של total תגיע לשימוש אחד לפחות במסלול Def-Clear.'
@@ -3525,7 +3524,7 @@ OrderService  -->  Payment, Inventory</pre>
       },
       bottom_up: {
         label: 'Bottom-Up',
-        roles: { ui: 'driver', auth: 'driver', bill: 'driver', db: 'tested', pay: 'tested' },
+        roles: { ui: 'later', auth: 'driver', bill: 'driver', db: 'tested', pay: 'tested' },
         stubs: 0, drivers: 2,
         summary: 'מתחילים מהמודולים התחתונים (DB, PaymentAPI) ומפעילים אותם בעזרת Drivers. אין צורך ב-Stubs כלל ותשתית הליבה נבדקת מוקדם, אך הממשק העליון נבדק רק בסוף.'
       },
@@ -3551,7 +3550,7 @@ OrderService  -->  Payment, Inventory</pre>
         if (role === 'driver') return 'bg-emerald-100 dark:bg-emerald-950/70 border-emerald-400 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300';
         return 'bg-emerald-100 dark:bg-emerald-950/70 border-emerald-400 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300';
       };
-      const roleText = (role) => ({ tested: 'נבדק כעת', stub: 'Stub (מדומה)', driver: 'Driver (מפעיל)', target: 'שכבת מפגש' }[role] || role);
+      const roleText = (role) => ({ tested: 'נבדק כעת', stub: 'Stub (מדומה)', driver: 'Driver (מפעיל)', target: 'שכבת מפגש', later: 'טרם שולב' }[role] || role);
       const nodeBox = (name, key) => `
         <div class="rounded-xl border px-3 py-2 text-center ${badgeStyle(st.roles[key])}">
           <div class="font-mono text-xs font-bold">${name}</div>
@@ -3596,7 +3595,7 @@ OrderService  -->  Payment, Inventory</pre>
     /* ==================== 10-QUESTION EXAM READINESS DIAGNOSTIC ==================== */
     const READINESS_QUIZ = [
       { ch: 'ch1', topic: 'מוטציות', q: 'בסט בדיקות נוצרו 10 מוטנטים: 6 נהרגו, 2 שרדו ו-2 שקולים (Equivalent). מהו ה-Mutation Score?', opts: ['60%', '75%', '80%', '100%'], ans: 1, exp: 'מנכים שקולים מהמכנה: 6 / (10 - 2) = 6/8 = 75%.' },
-      { ch: 'ch1', topic: 'MC/DC', q: 'מהו המספר המינימלי של בדיקות הדרושות ל-100% MC/DC עבור 5 תנאים אטומיים בלתי תלויים?', opts: ['5', '6', '10', '32'], ans: 1, exp: 'המינימום ל-MC/DC הוא תמיד N + 1 = 5 + 1 = 6 בדיקות (המקסימום 2N = 10).' },
+      { ch: 'ch1', topic: 'MC/DC', q: 'מהו החסם התחתון למספר הבדיקות ל-100% MC/DC עבור 5 תנאים אטומיים?', opts: ['5', '6', '10', '32'], ans: 1, exp: 'החסם התחתון הוא N + 1 = 5 + 1 = 6 בדיקות. בביטויים רבים אפשר להגיע אליו, אך לפעמים צריך יותר, עד 2N = 10.' },
       { ch: 'ch2', topic: 'קומבינטורי', q: 'למערכת 3 פרמטרים בגדלים 2, 3 ו-4. מהו החסם התחתון למספר שורות בכיסוי Pairwise?', opts: ['9 שורות', '12 שורות', '24 שורות', '26 שורות'], ans: 1, exp: 'החסם התחתון ל-Pairwise הוא מכפלת שני התחומים הגדולים ביותר: 4 × 3 = 12 שורות.' },
       { ch: 'ch3', topic: 'CFG ו-V(G)', q: 'לגרף זרימת בקרה (CFG) יש 11 קשתות ו-8 צמתים. מהי המורכבות הציקלומטית V(G)?', opts: ['3', '4', '5', '6'], ans: 2, exp: 'לפי הנוסחה V(G) = E - N + 2 = 11 - 8 + 2 = 5.' },
       { ch: 'ch4', topic: 'Data-Flow', q: 'האם קריטריון Branch Coverage מכיל (⊇) את קריטריון All-c-uses?', opts: ['כן, תמיד', 'לא — ניתן להשיג 100% Branch ולפספס זוג (def, c-use)', 'רק כשאין לולאות', 'רק כשיש משתנה אחד'], ans: 1, exp: 'בשני תנאי if עוקבים, בדיקות TT ו-FF נותנות 100% Branch אך מפספסות מסלול FT שמחבר def ישן ל-c-use.' },
@@ -3792,6 +3791,10 @@ OrderService  -->  Payment, Inventory</pre>
             return true;
           });
 
+      if (!state.simActive) {
+        const sessionOrder = ['set1', 'set2', 'set3', 'set4', 'set5', 'set6', 'set7', 'bonus'];
+        filtered.sort((a, b) => sessionOrder.indexOf(a.session) - sessionOrder.indexOf(b.session));
+      }
       const container = document.getElementById('questionsContainer');
       if (filtered.length === 0) {
         container.innerHTML = `
@@ -4239,6 +4242,7 @@ OrderService  -->  Payment, Inventory</pre>
         if (state.view !== 'flashcards') return;
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
         if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.code === 'Space' && e.target.closest && e.target.closest('button, a, [role="button"]')) return;
         const activeList = getActiveFlashcardOrder();
         if (!activeList.length) return;
         if (e.code === 'Space') {
@@ -4390,7 +4394,7 @@ OrderService  -->  Payment, Inventory</pre>
       function renderGlobalResults(raw) {
         const q = (raw || '').trim().toLowerCase();
         if (!q) {
-          resultsEl.innerHTML = '<div class="text-xs text-slate-400 text-center py-6">הקלידו מילת מפתח מהמבחן לחיפוש מיידי ב-7 הפרקים, ב-37 תרגילי המבחן וב-50 הכרטיסיות.</div>';
+          resultsEl.innerHTML = '<div class="text-xs text-slate-400 text-center py-6">הקלידו מילת מפתח מהמבחן לחיפוש מיידי ב-7 הפרקים, ב-50 שאלות התרגול וב-100 הכרטיסיות.</div>';
           return;
         }
         const chHits = SUMMARY_CHAPTERS.filter(c => (c.title + ' ' + c.subtitle + ' ' + stripTags(c.html)).toLowerCase().includes(q)).slice(0, 4);
